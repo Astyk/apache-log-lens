@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apache Log Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+    <header class="header">
+        <div class="header-content">
+            <h1>Apache Log Analyzer</h1>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">🌙</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- File Selection Section -->
+        <section class="file-section">
+            <div class="file-controls">
+                <label for="logFileSelect">Select Log File:</label>
+                <select id="logFileSelect" class="log-select">
+                    <option value="">Loading files...</option>
+                </select>
+                <button id="refreshFiles" class="btn btn-secondary">🔄 Refresh</button>
+            </div>
+            <div class="file-info" id="fileInfo"></div>
+        </section>
+
+        <!-- Column Controls Section -->
+        <section class="controls-section">
+            <div class="column-controls">
+                <h3>Column Visibility</h3>
+                <div class="column-toggles" id="columnToggles">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Filters Section -->
+        <section class="filters-section">
+            <div class="search-controls">
+                <h3>Search Filters</h3>
+                <div class="filter-grid" id="filterGrid">
+                    <!-- Dynamically populated -->
+                </div>
+                <div class="filter-actions">
+                    <button id="clearFilters" class="btn btn-secondary">Clear All Filters</button>
+                    <button id="saveFilters" class="btn btn-primary">Save Current Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Log Data Table Section -->
+        <section class="table-section">
+            <div class="table-header">
+                <h3>Log Entries</h3>
+                <div class="table-stats" id="tableStats">
+                    <span id="totalEntries">0</span> total entries, 
+                    <span id="filteredEntries">0</span> shown
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="log-table" id="logTable">
+                    <thead id="tableHead">
+                        <!-- Dynamically populated -->
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer">
+                <div class="pagination" id="pagination">
+                    <!-- Pagination controls will be added here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Apache Log Analyzer - Client-side log parsing and analysis</p>
+    </footer>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing log file...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

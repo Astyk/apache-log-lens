@@ -1,0 +1,8 @@
+{
+    "files": [
+        "storage/access.log",
+        "storage/2024/january/access.log",
+        "storage/2024/february/access.log",
+        "storage/archived/old-access.log"
+    ]
+}
